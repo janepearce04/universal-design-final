@@ -8,7 +8,7 @@
  */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Jost:ital,wght@0,100..900;1,100..900&family=Nova+Oval&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
 *,
 *:before,
 *:after {
@@ -24,10 +24,10 @@ html {
 body {
   background: radial-gradient(
     circle at 100%,
-    #953f5c,
-    #700f2f 50%,
-    #802f4a 75%,
-    #672c41 75%
+    #953f5c 20%,
+    #802f4a 50%,
+    #672c41 75%,  
+    #700f2f 90%
   );
   background-attachment: fixed;
   font-family: var(--font-body);
@@ -38,6 +38,152 @@ body {
   margin: 0;
   text-align: left;
   overflow-y: scroll;
+  overflow-x: hidden;
+  z-index: -5;
+}
+/* background animations */
+
+.animation-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.animation-wrap > div {
+  position: absolute;
+  inset: 0;
+}
+
+/* toggle buttons */
+
+.toggles {
+  position: fixed;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.toggles button {
+  margin: 0;
+  padding: 0.6em 1em;
+  font-size: 1rem;
+}
+
+.toggles button:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.toggles button[aria-pressed="true"]::after  { content: ": On"; }
+.toggles button[aria-pressed="false"]::after { content: ": Off"; }
+
+/* dyslexia-friendly font */
+
+html.dyslexia-font * {
+  font-family: "Lexend", Tahoma, Arial, sans-serif;
+  letter-spacing: 0.06em;
+  word-spacing: 0.14em;
+}
+
+/* 1: slow drifting gradient */
+.animation-1 {
+  background: linear-gradient(135deg, #953f5c, #700f2f, #b0476b, #672c41);
+  background-size: 300% 300%;
+  animation: drift 20s ease infinite;
+  opacity: 0.6;
+}
+
+@keyframes drift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* 2: Houdini color cycling */
+@property --gradient-start {
+  syntax: "<color>";
+  initial-value: #ee7752;
+  inherits: false;
+}
+@property --gradient-mid {
+  syntax: "<color>";
+  initial-value: #d02362;
+  inherits: false;
+}
+@property --gradient-end {
+  syntax: "<color>";
+  initial-value: #e72478;
+  inherits: false;
+}
+
+.animation-2 {
+  background: radial-gradient(
+    circle at 50%,
+    var(--gradient-start) 0%,
+    var(--gradient-mid) 50%,
+    var(--gradient-end) 100%
+  );
+  animation: houdini-colors 5s ease infinite;
+  opacity: 0.6;
+  background-blend-mode: hue;
+}
+
+@keyframes houdini-colors {
+  0%, 100% {
+    --gradient-start: #ee7752;
+    --gradient-mid: #ee77a5;
+    --gradient-end: #e73c7e;
+  }
+  33% {
+    --gradient-start: #fc102f;
+    --gradient-mid: #f57575;
+    --gradient-end: #e75c1b;
+  }
+  66% {
+    --gradient-start: #eb2d66;
+    --gradient-mid: #ee8177;
+    --gradient-end: #cf3176;
+  }
+}
+
+/* 3: crossfade between two gradients (no hover needed) */
+.animation-3 {
+  opacity: 0.35;
+  background-blend-mode: hue;
+}
+
+.animation-3::before,
+.animation-3::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.animation-3::before {
+  background: radial-gradient(circle at 50%, #f05330 0%, #850b0b 100%);
+}
+
+.animation-3::after {
+  background: radial-gradient(circle at 50%, #c73873 0%, #f5576c 100%);
+  opacity: 0;
+  animation: crossfade 10s ease-in-out infinite alternate;
+}
+
+@keyframes crossfade {
+  to { opacity: 1; }
+}
+
+/* animation toggle */
+
+html.animations-off .animation-wrap,
+html.animations-off .animation-wrap *,
+html.animations-off .animation-wrap *::before,
+html.animations-off .animation-wrap *::after {
+  animation-play-state: paused !important;
 }
 
 :root {
@@ -70,14 +216,24 @@ header,
 nav,
 main,
 section,
-aside,
 footer {
+  max-width: 95vw;
+  justify-content: center;
+  text-overflow: clip;
   display: inline-flexbox;
   padding: 0.5em;
   border: 2px rgba(82, 0, 3, 0.8) dashed;
   border-radius: 1%;
   filter: drop-shadow(0 0.5em 1rem rgba(22, 0, 20, 0.2));
   flex-basis: content;
+}
+
+aside {
+  justify-content: center;
+  text-overflow: clip;
+  white-space: nowrap;
+  overflow: hidden;
+  text-indent: 0;
 }
 
 nav, section {
@@ -90,6 +246,9 @@ nav, section {
 header,
 footer {
   text-align: center;
+  border: none;
+  border-radius: 2.5vw;
+  padding: 2vw 3vh;
 }
 
 p, a, h1, h2, h3 {
@@ -101,6 +260,22 @@ p, a, h1, h2, h3 {
   font-style: normal;
 }
 
+main {
+  border: none;
+}
+
+#main {
+  display: inline-flex;
+  border-radius: 20px;
+  justify-content: space-between;
+  text-overflow: auto;
+  flex-direction: column;
+  background-color: #ff989888;
+  background-blend-mode: soft-light;
+  margin: 0.5vw 1.5vw;
+  text-indent: 3rem;
+}
+
 h1, h2, h3 {
     font-family: "Nova Oval", system-ui;
     font-weight: 900;
@@ -109,9 +284,10 @@ h1, h2, h3 {
     outline: #000;
     outline-width: 0.5em;
     color: var(--cream);
+    text-indent: 0;
 }
 
-h1 {font-size: clamp(1.8rem, 4.6vw, 2rem); font-weight: 900;}
+h1 {font-size: clamp(3rem, 6vw, 4rem); font-weight: 900;}
 h2 {font-size: 1.5rem; font-weight: 700;}
 h3 {font-size: 1.375rem; font-weight: 700; color: var(--pink);}
 
@@ -124,6 +300,11 @@ hr {
   padding: 0;
 }
 
+aside {
+  display: flexbox;
+  justify-content: center;
+}
+
 audio,
 canvas,
 iframe,
@@ -131,14 +312,13 @@ img,
 svg,
 video {
   vertical-align: middle;
+  justify-content: center;
+  align-self: center;
+  border-radius: 10px;
   width: 75vw;
   height: auto;
 }
 
-aside {
-  align-content: center;
-  justify-content: center;
-}
 /*
  * Remove default fieldset styles.
  */
@@ -147,6 +327,27 @@ fieldset {
   border: 0;
   margin: 0;
   padding: 0;
+}
+
+button {
+  background-color: #924a4a;
+  /* Green */
+  border: none;
+  color: #d6c2ac;
+  padding: 3vh 5vw;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 3vw 5vh;
+  cursor: pointer;
+  border-radius: 4px;
+  align-self: center;
+}
+
+button:hover {
+  background-color: #966d6d;
+  color: #f5dcc1
 }
 
 /*
@@ -169,17 +370,19 @@ li{
 /* ==========================================================================
    Author's custom styles
    ========================================================================== */
-
-#main {
-  display: inline-flex;
-  justify-content: space-between;
-  flex-direction: column;
-}
-
 .caption {
   font-size: 0.8rem;
   color: var(--pink);
 }
+
+.sources {
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 0.6rem;
+  text-overflow: ellipsis;
+  text-indent: 0;
+}
+
 /* ==========================================================================
    Helper classes
    ========================================================================== */
@@ -314,6 +517,14 @@ li{
 
   .caption {
     font-size: 1.4rem;
+  }
+
+  .sources {
+    text-overflow: ellipsis;
+  }
+
+  button {
+    font-size: 2em;
   }
 
 }

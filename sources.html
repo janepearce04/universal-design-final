@@ -23,6 +23,17 @@
 </head>
 
 <body>
+  <div class="animation-wrap" aria-hidden="true">
+    <div class="animation-1"></div>
+    <div class="animation-2"></div>
+    <div class="animation-3"></div>
+  </div>
+
+  <div class="toggles">
+    <button id="animation-toggle" type="button" aria-pressed="true">Background animation</button>
+    <button id="font-toggle" type="button" aria-pressed="false">Dyslexia-friendly font</button>
+  </div>
+  
   <header id="header">
     <h1>Universal Media Design: Why semantic HTML matters</h1>
     <nav id="what-nav">
@@ -37,7 +48,7 @@
   <section id="main">
     <main>
       <h2>Sources</h2>
-      <ul>
+      <ul class="sources">
         <li>https://worldmetrics.org/accessibility-statistics/</li>
 
         <li>https://www.blueatlasmarketing.com/resources/types-of-disabilities-that-affect-website-use/</li>
@@ -49,7 +60,7 @@
         <li>https://webaim.org/projects/million/</li>
       </ul>
     </main>
-      
+    <button type="button" onclick="location.href='./index.html'">Back to the start -></button>
   </section>
 
   <footer>

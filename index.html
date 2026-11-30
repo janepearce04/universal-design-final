@@ -22,7 +22,18 @@
   <meta name="theme-color" content="#fafafa">
 </head>
 
-<body>
+<body id ="text">
+  <div class="animation-wrap" aria-hidden="true">
+    <div class="animation-1"></div>
+    <div class="animation-2"></div>
+    <div class="animation-3"></div>
+  </div>
+
+  <div class="toggles">
+    <button id="animation-toggle" type="button" aria-pressed="true">Background animation</button>
+    <button id="font-toggle" type="button" aria-pressed="false">Dyslexia-friendly font</button>
+  </div>
+
   <header id="header">
     <h1>Universal Media Design: Why semantic HTML matters</h1>
     <nav id="what-nav">
@@ -32,7 +43,6 @@
       <a href="./sources.html">Sources</a>
     </nav>
   </header>
-
 
   <section id="main">
     <main>
@@ -51,6 +61,7 @@
         So what actually are problems that web users with accessibility might face? Of the large population of humans that struggle with some kind of impairment, visual disabilities are likely the most common. However, some are just the inverse and rely on visual cues and communication to make up for a lack of hearing - which is labelling things in a website can be so challenging for those that don’t understand the makeup of creating an accessible website. Amongst other impairments, like motor impairments that make it difficult to operate a keyboard, or cognitive and learning impairments that affect one’s ability to interpret the webpage, and neurological impairments are no exception. The importance of being able to still use a webpage despite these limitations are what set apart a good website from a great website.
       </p>
     </main>
+    <button type="button" onclick="location.href='./why-universal.html'">Go to next page -></button>
   </section>
 
   <footer>

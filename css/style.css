@@ -72,6 +72,7 @@ body {
   margin: 0;
   padding: 0.6em 1em;
   font-size: 1rem;
+  border-radius: 10px;
 }
 
 .toggles button:focus-visible {
@@ -460,7 +461,24 @@ a:visited {
   text-indent: 0;
 }
 
+.pdf {
+  width: 100%;
+  max-width: 800px;
+  height: 70vh;
+  min-height: 500px;
+  aspect-ratio: 4 / 3;
+}
+.pdf h1,
+h3 {
+  text-align: center;
+}
 
+#content-plan {
+  display: inline;
+  width: 40vw;
+  margin: 5vh 1vh;
+  font-size: 0.8em;
+}
 /*
  * Clearfix: contain floats
  *
@@ -562,13 +580,20 @@ a:visited {
   }
 
   button {
-    font-size: 2em;
+    font-size: 1.8em;
   }
 
   aside {
     display:flex;
     flex: content;
     flex-direction: column-reverse;
+  }
+
+  .toggles button {
+    margin: 0;
+    padding: 0.4em 0.8em;
+    font-size: 1.2rem;
+    border: 2px rgb(231, 168, 154) solid;
   }
 
 }

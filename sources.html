@@ -45,7 +45,8 @@
   </header>
 
 
-  <main>
+  <main style="display: flex; flex-direction: row-reverse;">
+    <button type="button" onclick="location.href='./index.html'">Back to the start -></button>
     <section id="main">
       <h2>Sources</h2>
       <ul class="sources">
@@ -60,7 +61,25 @@
         <li>https://webaim.org/projects/million/</li>
       </ul>
     </section>
-    <button type="button" onclick="location.href='./index.html'">Back to the start -></button>
+    <section id="content-plan" aria-labelledby="plan-heading">
+      <h2 id="plan-heading">Content plan</h2>
+
+      <p>
+        <a href="final-content-plan-universal-website-acc.pdf">
+          Open the content plan (PDF, add file size here)
+        </a>
+      </p>
+
+      <object class="pdf"
+              data="final-content-plan-universal-website-acc.pdf"
+              type="application/pdf"
+              title="Content plan for this website (PDF)">
+        <p>
+          This browser can't display the PDF here.
+          <a href="final-content-plan-universal-website-acc.pdf">Open the content plan (PDF)</a> instead.
+        </p>
+      </object>
+    </section>
   </main>
 
   <footer>
